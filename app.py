@@ -146,7 +146,8 @@ class DataGenerator:
         self.override = {}
         self.ai = AILogicEngine()
         
-        self.csv_file = 'data.csv'
+        # Resolve data.csv next to this file so the app works from any working directory.
+        self.csv_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.csv')
         self.data_rows = []
         self.current_idx = 0
         
@@ -237,7 +238,7 @@ def trigger_scenario(scenario_name):
 
 @app.route('/api/set_sensor', methods=['POST'])
 def set_sensor():
-    req = request.json
+    req = request.get_json(silent=True) or {}
     sensor = req.get('sensor')
     value = req.get('value')
     if sensor in generator.baseline:
@@ -246,10 +247,11 @@ def set_sensor():
         else:
             try:
                 generator.override[sensor] = float(value)
-            except ValueError:
+            except (TypeError, ValueError):
                 return jsonify({'error': 'Invalid value'}), 400
         return jsonify({'status': 'success'})
     return jsonify({'error': 'Invalid sensor'}), 400
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # Debug mode is off by default; set FLASK_DEBUG=1 to enable it during development.
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1', port=int(os.environ.get('PORT', 5000)))

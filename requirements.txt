@@ -1,0 +1,5 @@
+# Web dashboard
+Flask>=3.0
+# Only needed to regenerate data.csv with generate_nuclear_data.py
+numpy>=1.26
+pandas>=2.0

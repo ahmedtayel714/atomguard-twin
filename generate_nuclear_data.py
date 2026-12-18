@@ -1,11 +1,13 @@
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
+import os
 
 # Configuration
 NUM_ROWS = 100000
 START_TIME = datetime(2025, 1, 1, 0, 0, 0)
-OUTPUT_FILE = 'data.csv'
+# Write data.csv next to this script, where app.py expects to find it.
+OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.csv')
 
 # Generate timestamps
 timestamps = [START_TIME + timedelta(minutes=i) for i in range(NUM_ROWS)]
